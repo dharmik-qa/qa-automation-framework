@@ -1,0 +1,44 @@
+# Phones and apps for `npm run mobile`. One file, so a new device or app build only
+# changes this. Test devices and test builds only; no passwords ever go in this file.
+#
+# Per-machine overrides go in config/mobile.local.yaml (gitignored), same shape; it wins key by key.
+# Env overrides: QA_IOS_UDID, QA_ANDROID_SERIAL, QA_AVD.
+
+ios:
+  # The physical iPhone on the USB cable. `npm run mobile doctor` lists connected ones.
+  udid: REPLACE_ME
+  label: iPhone               # how the device is named in reports
+  xcode: /Applications/Xcode.app/Contents/Developer
+  wda:
+    # WebDriverAgent source (git clone https://github.com/appium/WebDriverAgent) and its build output.
+    project: tools/ios/WebDriverAgent/WebDriverAgent.xcodeproj
+    derivedData: tools/ios/wda-build
+    team: REPLACE_ME                         # Apple developer team that signs the runner
+    bundleId: com.example.qawda.runner       # runner bundle id (must be unique to the team)
+    port: 8100
+
+android:
+  # Leave serial empty to use the only running device, or the AVD below once it boots.
+  serial: ""
+  avd: REPLACE_ME
+  label: Android emulator
+  sdk: ~/Library/Android/sdk
+  # Folder that new APKs land in; `npm run mobile install android <app>` picks the newest match.
+  apkDir: ~/Downloads
+
+# App aliases: `npm run mobile -- open ios demo`, `npm run mobile -- device ios demo`.
+# ios = bundle id; android = package[/activity]; apk = filename glob in android.apkDir.
+apps:
+  demo:
+    name: Demo App (Staging)           # replace with your app
+    ios: com.example.demo
+    android: com.example.demo/.MainActivity
+    apk: "demo-staging*.apk"
+  # Built-in apps, handy for a first try
+  safari: { name: Safari, ios: com.apple.mobilesafari }
+  testflight: { name: TestFlight, ios: com.apple.TestFlight }
+  files: { name: Files, ios: com.apple.DocumentsApp }
+  settings: { name: Settings, ios: com.apple.Preferences, android: com.android.settings }
+  messages: { name: Messages, ios: com.apple.MobileSMS }
+  chrome: { name: Chrome, android: com.android.chrome/com.google.android.apps.chrome.Main }
+

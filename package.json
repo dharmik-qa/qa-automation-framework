@@ -1,0 +1,33 @@
+{
+  "name": "qa-automation-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web, API and mobile test automation",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "npm ci && playwright install chromium",
+    "test:web": "node demo-app/sessions.mjs && playwright test --config suites/playwright.config.ts --project=demoweb --project=demoapi",
+    "test:smoke": "npm run test:web -- --grep @smoke",
+    "test:regression": "node demo-app/sessions.mjs && playwright test --config suites/playwright.config.ts --project=demoweb-regression",
+    "report": "node demo-app/sessions.mjs && tsx suites/scripts/release.ts",
+    "login": "tsx suites/scripts/login.ts",
+    "mobile": "node bin/mobile.mjs",
+    "test:android": "node --test tools/mobile/samples/android-settings.test.mjs",
+    "test:ios": "node --test tools/mobile/samples/ios-settings.test.mjs",
+    "demo:app": "node demo-app/server.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p suites/tsconfig.json"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "playwright": "^1.65.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0",
+    "yaml": "^2.9.1"
+  }
+}
